@@ -33,13 +33,20 @@ const Stripes = () => {
 
     return (
 
-        <div className="flex items-center mt-20">
+        <div className="
+      flex flex-wrap 
+      items-center 
+      mt-20
+      border-l border-zinc-600
+    ">
             {data.map((elem, index) => (
                 <Stripe key={index} val={elem} />
             ))}
         </div>
 
     )
-} 
+}
 
 export default Stripes
+
+

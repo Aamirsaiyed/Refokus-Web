@@ -1,6 +1,7 @@
 import React from 'react'
 import Marque from './Marque'
 
+
 const Marquees = () => {
     const images = [
         [
@@ -27,17 +28,42 @@ const Marquees = () => {
             "https://assets-global.website-files.com/6334198f239547d0f9cd84b3/65b2d275f0442508aceaec02_accel.svg",
         ],
     ]
+
     return (
-        <div className="py-20 mt-20 w-full relative overflow-hidden">
-            {images.map((item, index) => (
-                <Marque
+        <section className="py-12 sm:py-16 md:py-20 lg:py-24 mt-12 sm:mt-16 md:mt-20 w-full relative overflow-hidden">
+            {/* Section Header */}
+            <div className="text-center mb-8 sm:mb-12 md:mb-16 px-4">
+                <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium text-white/60 mb-2 sm:mb-4">
+                    Trusted by Industry Leaders
+                </h2>
+                <div className="w-16 sm:w-20 md:w-24 h-0.5 bg-gradient-to-r from-transparent via-white/30 to-transparent mx-auto" />
+            </div>
 
-                    imagesUrl={item}
-                />
-            ))}
-        </div>
+            {/* Gradient Overlays for smooth edge fade */}
+            <div className="absolute left-0 top-0 w-16 sm:w-24 md:w-32 lg:w-40 h-full bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 w-16 sm:w-24 md:w-32 lg:w-40 h-full bg-gradient-to-l from-zinc-900 via-zinc-900/80 to-transparent z-10 pointer-events-none" />
 
+
+            {/* Marquee Rows */}
+            <div className="space-y-4  md:space-y-6">
+                {images.map((item, index) => (
+                    <div key={index} className="relative"
+                    >
+                        {/* Row separator line */}
+                        {index > 0 && (
+                            <div className="absolute -top-2 sm:-top-3 md:-top-4 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                        )}
+
+                        <Marque
+                            direction={index === 0 ? "left" : "right"}
+                            imagesUrl={item}
+                        />
+                    </div>
+                ))}
+            </div>
+        </section>
     )
 }
+
 
 export default Marquees

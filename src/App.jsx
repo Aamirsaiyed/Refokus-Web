@@ -6,10 +6,12 @@ import Products from './Components/Products'
 import Marquees from './Components/Marquees'
 import Cards from './Components/Cards'
 import Footer from './Components/Footer'
-
+import LocomotiveScroll from 'locomotive-scroll';
 
 
 const App = () => {
+
+  const scroll = new LocomotiveScroll();
   return (
     <div className='w-full bg-zinc-900 text-white'>
       <Navbar />
@@ -18,7 +20,7 @@ const App = () => {
       <Products />
       <Marquees />
       <Cards />
-      <Footer/>
+      <Footer />
     </div>
   )
 }
