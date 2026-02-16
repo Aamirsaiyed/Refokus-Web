@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { Link } from "react-router-dom"
-import Button from "./button"
+import Button from "./Button"
 
 const Navbar = () => {
     const [open, setOpen] = useState(false)
